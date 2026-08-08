@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediksi Diabetes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f0f4ff;--surface:#fff;--surface-2:#eef2ff;--surface-3:#e8eeff;--text:#0f172a;--muted:#64748b;--border:rgba(15,23,42,.08);--primary:#2563eb;--primary-2:#1d4ed8;--shadow:0 10px 35px rgba(2,6,23,.08)}
+    [data-theme="dark"]{--bg:#080e1a;--surface:#0f1827;--surface-2:#121e30;--surface-3:#172235;--text:#e8f0fe;--muted:#7a90b0;--border:rgba(255,255,255,.07);--primary:#60a5fa;--primary-2:#3b82f6;--shadow:0 10px 35px rgba(0,0,0,.35)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text)}
+    .topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .brand{font-weight:800;text-decoration:none;color:var(--text);font-size:1.05rem}
+    .brand em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--primary)}
+    .toggle{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:9px 14px;border-radius:10px;cursor:pointer;font-size:.85rem}
+    .hero{max-width:980px;margin:0 auto;padding:52px 20px 22px;text-align:center}
+    .badge{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--surface-3);color:var(--primary);font-size:.72rem;font-weight:700;margin-bottom:16px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--border)}
+    h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2rem,5vw,3.8rem);line-height:1.05}
+    h1 span{color:var(--primary);font-style:italic}
+    .sub{max-width:62ch;margin:14px auto 0;color:var(--muted);font-size:.95rem;line-height:1.6}
+    .wrap{max-width:980px;margin:0 auto;padding:0 20px 56px}
+    .mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+    .mini{background:var(--surface);padding:14px 16px;border-radius:16px;border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.04)}
+    .mini b{display:block;font-size:.7rem;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
+    .mini span{font-weight:800;font-size:.92rem}
+    .panel{background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:30px}
+    .section-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--primary);font-weight:800;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+    .divider{height:1px;background:var(--border);margin:26px 0}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .full{grid-column:1/-1}
+    label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px}
+    .hint{font-size:.75rem;color:var(--muted);font-weight:400}
+    input,select{width:100%;padding:13px 14px;border:1px solid var(--border);background:var(--bg);border-radius:13px;color:var(--text);font-size:.93rem;transition:border .15s,box-shadow .15s;font-family:inherit}
+    input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(37,99,235,.1)}
+    .split2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field-wrap{display:grid;grid-template-columns:1fr 110px;gap:0;align-items:stretch;border:1px solid var(--border);border-radius:13px;overflow:hidden;background:var(--bg)}
+    .field-wrap input{border:0;border-radius:0;background:transparent}
+    .addon{display:flex;align-items:center;justify-content:center;padding:0 14px;background:var(--surface);color:var(--muted);border-left:1px solid var(--border);font-size:.92rem;font-weight:700;min-width:110px}
+    .bp-note{display:flex;gap:8px;align-items:flex-start;margin-top:8px;color:var(--muted);font-size:.78rem;line-height:1.5}
+    .bp-note::before{content:'ℹ';display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--surface-2);color:var(--primary);font-weight:800;flex-shrink:0;margin-top:1px}
+    .bmi-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+    .bmi-badge{padding:13px 16px;border-radius:13px;font-weight:800;font-size:.88rem;white-space:nowrap;background:var(--surface-2);color:var(--muted);border:1px solid var(--border);min-width:160px;text-align:center;transition:all .2s}
+    .bmi-badge.normal{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+    .bmi-badge.warning{background:#fef9c3;color:#854d0e;border-color:#fde68a}
+    .bmi-badge.danger{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+    .helper{margin-top:7px;color:var(--muted);font-size:.78rem}
+    .submit{margin-top:26px;width:100%;padding:16px;border:none;border-radius:16px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-weight:800;font-size:1rem;cursor:pointer;transition:opacity .2s;font-family:inherit;letter-spacing:.01em}
+    .submit:hover{opacity:.88}
+    .note{text-align:center;color:var(--muted);font-size:.78rem;margin-top:14px;line-height:1.6}
+    @media(max-width:760px){.grid,.mini-grid,.split2,.bmi-row,.field-wrap{grid-template-columns:1fr}.addon{border-left:0;border-top:1px solid var(--border);padding:10px 14px}.panel{padding:18px}}
+  </style>
+</head>
+<body>
+<div class="topbar">
+  <a href="/" class="brand">Gluko<em>Check</em></a>
+  <button class="toggle" data-theme-toggle>☼/☾</button>
+</div>
+
+<section class="hero">
+  <div class="badge">Decision Tree</div>
+  <h1>Prediksi <span>Diabetes</span> Pasien</h1>
+  <p class="sub">Isi data pasien di bawah. BMI akan dihitung dan dikategorikan otomatis berdasarkan berat dan tinggi badan.</p>
+</section>
+
+<main class="wrap">
+  <div class="mini-grid">
+    <div class="mini"><b>Glukosa Puasa Normal</b><span>70–100 mg/dL</span></div>
+    <div class="mini"><b>Glukosa Sewaktu Normal</b><span>&lt;140 mg/dL</span></div>
+    <div class="mini"><b>HbA1c Normal</b><span>4.8–5.6%</span></div>
+    <div class="mini"><b>BMI Ideal</b><span>18.5–24.9</span></div>
+  </div>
+
+  <div class="panel">
+    <p class="section-label">Identitas Pasien</p>
+    <form method="POST" action="/predict">
+      <div class="grid">
+        <div class="full">
+          <label for="nama_pasien">Nama Pasien</label>
+          <input id="nama_pasien" name="nama_pasien" type="text" placeholder="Masukkan nama lengkap pasien" required>
+        </div>
+        <div>
+          <label for="usia">Usia <span class="hint">(tahun)</span></label>
+          <input id="usia" name="usia" type="number" min="1" max="120" step="1" required>
+        </div>
+        <div>
+          <label for="gender">Jenis Kelamin</label>
+          <select id="gender" name="gender" required>
+            <option value="" selected disabled>-- Pilih --</option>
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <p class="section-label">Data Antropometri</p>
+
+      <div class="grid">
+        <div>
+          <label for="berat_badan">Berat Badan <span class="hint">(kg)</span></label>
+          <input id="berat_badan" name="berat_badan" type="number" min="1" max="300" step="0.1" required>
+        </div>
+        <div>
+          <label for="tinggi_badan">Tinggi Badan <span class="hint">(cm)</span></label>
+          <input id="tinggi_badan" name="tinggi_badan" type="number" min="30" max="250" step="0.1" required>
+        </div>
+        <div class="full">
+          <label>BMI Otomatis <span class="hint">(berat ÷ tinggi²)</span></label>
+          <div class="bmi-row">
+            <input id="bmi_auto" type="text" readonly placeholder="Akan dihitung otomatis">
+            <div class="bmi-badge" id="bmi_badge">— Isi berat &amp; tinggi</div>
+          </div>
+          <div class="helper">Dihitung otomatis. Nilai dikirim ulang ke server saat prediksi.</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <p class="section-label">Data Klinis &amp; Laboratorium</p>
+
+      <div class="grid">
+        <div>
+          <label for="glukosa_puasa">Glukosa Puasa <span class="hint">(mg/dL)</span></label>
+          <input id="glukosa_puasa" name="glukosa_puasa" type="number" placeholder="Contoh: 80" min="30" max="600" step="0.1" required>
+        </div>
+        <div>
+          <label for="glukosa_sewaktu">Glukosa Sewaktu <span class="hint">(mg/dL)</span></label>
+          <input id="glukosa_sewaktu" name="glukosa_sewaktu" type="number" placeholder="Contoh: 130" min="30" max="600" step="0.1" required>
+        </div>
+        <div>
+          <label for="hba1c">HbA1c <span class="hint">(%)</span></label>
+          <input id="hba1c" name="hba1c" type="number" placeholder="Contoh: 4.8" min="2" max="20" step="0.01" required>
+        </div>
+        <div></div>
+        <div>
+    <label for="sistolik">
+    Tekanan Darah Sistolik <span class="hint">(mmHg)</span>
+  </label>
+  <div class="field-wrap">
+    <input id="sistolik" name="sistolik" type="number"
+           placeholder="Contoh: 110" min="50" max="300" required>
+    <div class="addon">mmHg</div>
+  </div>
+  <div class="bp-note">
+    Normal &lt;120 · 
+  </div>
+</div>
+
+<div>
+  <label for="diastolik">
+    Tekanan Darah Diastolik <span class="hint">(mmHg)</span>
+  </label>
+  <div class="field-wrap">
+    <input id="diastolik" name="diastolik" type="number"
+           placeholder="Contoh: 70" min="30" max="200" required>
+    <div class="addon">mmHg</div>
+  </div>
+  <div class="bp-note">
+    Normal &lt;80 · 
+  </div>
+</div>
+</div>
+
+      <button class="submit" type="submit">🔍 Analisis Prediksi</button>
+    </form>
+
+    <div class="note">⚠️ Hasil bersifat alat bantu skrining, bukan pengganti diagnosis dokter.</div>
+  </div>
+</main>
+
+<script>
+(()=>{const html=document.documentElement;const btn=document.querySelector('[data-theme-toggle]');let theme=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';html.setAttribute('data-theme',theme);btn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';html.setAttribute('data-theme',theme)});const bb=document.getElementById('berat_badan');const tb=document.getElementById('tinggi_badan');const bmiInput=document.getElementById('bmi_auto');const bmiBadge=document.getElementById('bmi_badge');const cats=[{max:18.5,label:'Underweight',cls:'warning'},{max:25.0,label:'Normal',cls:'normal'},{max:30.0,label:'Overweight',cls:'warning'},{max:35.0,label:'Obesitas I',cls:'danger'},{max:Infinity,label:'Obesitas II',cls:'danger'}];function calcBMI(){const berat=parseFloat(bb.value);const tinggi=parseFloat(tb.value);bmiBadge.className='bmi-badge';if(berat>0&&tinggi>0){const m=tinggi/100;const bmi=berat/(m*m);bmiInput.value=bmi.toFixed(2);const cat=cats.find(c=>bmi<c.max);bmiBadge.textContent=`${bmi.toFixed(2)} — ${cat.label}`;bmiBadge.classList.add(cat.cls)}else{bmiInput.value='';bmiBadge.textContent='— Isi berat & tinggi'}}bb.addEventListener('input',calcBMI);tb.addEventListener('input',calcBMI)})();
+</script>
+</body>
+</html>

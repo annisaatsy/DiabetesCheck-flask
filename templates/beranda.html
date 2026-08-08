@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — DiabetesCheck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f0f4ff;--surface:#fff;--surface2:#eef2ff;--text:#0f172a;--muted:#64748b;--border:rgba(15,23,42,.08);--primary:#2563eb;--primary2:#1d4ed8;--shadow:0 10px 35px rgba(2,6,23,.08)}
+    [data-theme="dark"]{--bg:#080e1a;--surface:#0f1827;--surface2:#121e30;--text:#e8f0fe;--muted:#7a90b0;--border:rgba(255,255,255,.07);--primary:#60a5fa;--primary2:#3b82f6;--shadow:0 10px 35px rgba(0,0,0,.35)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+.main{flex:1;display:flex;flex-direction:column;justify-content:center}
+    .topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .brand{font-weight:800;text-decoration:none;color:var(--text);font-size:1.05rem}
+    .brand em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--primary)}
+    .toggle{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:9px 14px;border-radius:10px;cursor:pointer;font-size:.85rem}
+    .hero{max-width:1100px;margin:0 auto;padding:64px 20px 24px;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+    .badge{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--surface2);color:var(--primary);font-size:.72rem;font-weight:700;margin-bottom:16px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--border)}
+    h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.03;margin-bottom:14px}
+    h1 span{color:var(--primary);font-style:italic}
+    h1 .brandmark{font-family:Inter,sans-serif;font-weight:800;font-style:normal;color:var(--text)}
+    h1 .brandmark em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--primary)}
+    .lead{color:var(--muted);font-size:1rem;line-height:1.75;max-width:58ch;text-align:justify}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;border-radius:14px;text-decoration:none;font-weight:800;border:1px solid var(--border)}
+    .btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border:none}
+    .btn.secondary{background:var(--surface);color:var(--text)}
+    .hero-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:26px}
+    .hero-card h2{font-size:1.05rem;margin-bottom:14px}
+    .list{display:grid;gap:12px}
+    .item{padding:14px 16px;border-radius:16px;background:var(--surface2);border:1px solid var(--border)}
+    .item b{display:block;margin-bottom:4px}
+    .item span{color:var(--muted);font-size:.9rem;line-height:1.5}
+    .stats{max-width:1100px;margin:0 auto;padding:0 20px 60px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .stat{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+    .stat b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--primary);margin-bottom:8px}
+    .stat p{color:var(--muted);line-height:1.6;font-size:.92rem}
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="topbar">
+  <a href="/" class="brand">Diabetes<em>Check</em></a>
+  <button class="toggle" data-theme-toggle>☼/☾</button>
+</div>
+
+<div class="main">
+<section class="hero">
+  <div>
+    <div class="badge">Aplikasi Prediksi Diabetes</div>
+    <h1>Selamat datang di <span class="brandmark">Diabetes<em>Check</em></span></h1>
+    <p class="lead">Sistem DiabetesCheck dirancang sebagai alat bantu skrining awal untuk memperkirakan risiko Diabetes pada pasien, dengan mempertimbangkan sejumlah indikator klinis meliputi usia, jenis kelamin, indeks massa tubuh (BMI), tekanan darah (sistolik dan diastolik), serta hasil pemeriksaan laboratorium berupa kadar glukosa puasa, glukosa sewaktu, dan HbA1c. Model machine learning yang digunakan dilatih menggunakan data rekam medis pasien RSU Aulia.</p>
+    <div class="cta">
+      <a class="btn primary" href="/prediksi">Mulai Prediksi</a>
+    
+    </div>
+  </div>
+
+  <div class="hero-card" id="fitur">
+    <h2>Alur penggunaan</h2>
+    <div class="list">
+      <div class="item"><b>1. Beranda</b><span>Berisi sedikit informasi mengenai  aplikasi dan fitur yang tersedia.</span></div>
+      <div class="item"><b>2. Prediksi</b><span>Mengisi data pasien, lalu sistem menghitung BMI dan prediksi diabetes.</span></div>
+      <div class="item"><b>3. Result</b><span>Melihat hasil akhir, confidence model, dan keterangan klinis.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><b>Decision Tree</b><p>Model utama yang dipakai untuk klasifikasi diabetes.</p></div>
+  <div class="stat"><b>SMOTE</b><p>Menyeimbangkan data training agar kelas minoritas lebih terwakili.</p></div>
+  <div class="stat"><b>Clinical Check</b><p>Hasil model disesuaikan dengan ambang klinis agar lebih masuk akal.</p></div>
+</section>
+</div>
+
+<script>
+(()=>{const html=document.documentElement;const btn=document.querySelector('[data-theme-toggle]');let theme=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';html.setAttribute('data-theme',theme);btn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';html.setAttribute('data-theme',theme)})})();
+</script>
+</body>
+</html>
