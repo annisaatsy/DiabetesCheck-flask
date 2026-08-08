@@ -34,8 +34,8 @@ def clinical_diabetes_flag(glukosa_puasa, glukosa_sewaktu, hba1c):
 
 def clinical_label(glukosa_puasa, glukosa_sewaktu, hba1c):
     if clinical_diabetes_flag(glukosa_puasa, glukosa_sewaktu, hba1c):
-        return 'Diabetes', 'danger', 'Berbasis kriteria klinis: Diabetes'
-    return 'Non-Diabetes', 'success', 'Berbasis kriteria klinis: Tidak langsung mengarah ke Diabetes'
+        return 'Diabetes', 'danger', ''
+    return 'Non-Diabetes', 'success', ''
 
 @app.route('/')
 def home():
@@ -90,11 +90,11 @@ def predict():
         risk_level = 'Tinggi' if display_label == 'Diabetes' else 'Rendah'
 
         if display_label == 'Diabetes' and model_pred_label != 'Diabetes':
-            model_note = 'Model memprediksi Non-Diabetes, tetapi kriteria klinis sudah mengarah ke Diabetes.'
+            model_note = ''
         elif display_label == 'Non-Diabetes' and model_pred_label == 'Diabetes':
-            model_note = 'Model memprediksi Diabetes, tetapi kriteria klinis belum mengarah ke Diabetes.'
+            model_note = ''
         else:
-            model_note = 'Hasil model dan kriteria klinis sejalan.'
+            model_note = ''
 
         input_summary = {
             'Nama Pasien': nama_pasien,
@@ -124,10 +124,10 @@ def predict():
             bmi_color=bmi_color,
             clinical_text=clinical_text,
             model_note=model_note,
-            model_name=meta.get('best_model_name', 'Decision Tree')
+            model_name='Decision Tree'
         )
     except Exception as e:
-        return render_template('result.html', error=str(e), model_name=meta.get('best_model_name', 'Decision Tree'))
+        return render_template('result.html', error=str(e), model_name='Decision Tree')
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
